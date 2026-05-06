@@ -1,0 +1,140 @@
+@use "variables" as *;
+
+.rsvp {
+  background: linear-gradient(180deg, $navy-mid 0%, $navy 100%);
+  padding: 7rem 1.5rem;
+
+  &__inner {
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  &__header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  &__subtitle {
+    color: rgba($cream, 0.65);
+    font-size: 1rem;
+    font-family: $ff-sans;
+    font-weight: 300;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  &__form-wrap {
+    background: rgba($navy-light, 0.5);
+    border: 1px solid rgba($gold, 0.2);
+    border-radius: 20px;
+    padding: 2.5rem;
+    backdrop-filter: blur(10px);
+
+    @media (max-width: 600px) {
+      padding: 1.5rem;
+    }
+  }
+
+  &__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1.1rem;
+    background: linear-gradient(135deg, #25d366, #128c7e);
+    color: $white;
+    border: none;
+    border-radius: 12px;
+    font-family: $ff-sans;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    box-shadow: 0 8px 30px rgba(#25d366, 0.35);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 40px rgba(#25d366, 0.5);
+    }
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  &--full {
+    margin-bottom: 1.25rem;
+  }
+
+  label {
+    font-family: $ff-sans;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba($cream, 0.55);
+  }
+
+  input,
+  select,
+  textarea {
+    background: rgba($navy, 0.6);
+    border: 1px solid rgba($gold, 0.2);
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    color: $cream;
+    font-family: $ff-body;
+    font-size: 1rem;
+    outline: none;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+    width: 100%;
+
+    &::placeholder {
+      color: rgba($cream, 0.3);
+    }
+
+    &:focus {
+      border-color: rgba($gold, 0.6);
+      box-shadow: 0 0 0 3px rgba($gold, 0.1);
+    }
+  }
+
+  select {
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23c9a84c'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.8rem center;
+    background-size: 20px;
+    padding-right: 2.5rem;
+
+    option {
+      background: $navy-mid;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 90px;
+  }
+}

@@ -1,0 +1,198 @@
+@use "variables" as *;
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 0%, #1e2f45 0%, $navy 70%);
+
+  &__particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(
+        ellipse at center top,
+        rgba($gold, 0.12) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        ellipse at center bottom,
+        rgba($navy, 0.8) 0%,
+        transparent 70%
+      );
+    z-index: 1;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1.5rem;
+    max-width: 860px;
+  }
+
+  &__eyebrow {
+    font-family: $ff-sans;
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: $gold;
+    margin-bottom: 1.8rem;
+  }
+
+  &__badge {
+    width: clamp(180px, 30vw, 280px);
+    height: auto;
+    border-radius: 50%;
+    box-shadow:
+      0 0 60px rgba($gold, 0.35),
+      0 0 120px rgba($gold, 0.1);
+    margin-bottom: 2rem;
+    animation: float 5s ease-in-out infinite;
+  }
+
+  &__title {
+    font-family: $ff-display;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 900;
+    color: $white;
+    line-height: 1;
+    margin-bottom: 1rem;
+    text-shadow: 0 4px 40px rgba($gold, 0.2);
+
+    span {
+      display: block;
+      font-style: italic;
+      font-size: 0.6em;
+      color: $gold-light;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  &__subtitle {
+    font-family: $ff-body;
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    color: rgba($cream, 0.75);
+    max-width: 520px;
+    margin-bottom: 1.5rem;
+  }
+
+  &__date {
+    font-family: $ff-sans;
+    font-size: 0.85rem;
+    letter-spacing: 0.25em;
+    color: $gold;
+    border: 1px solid rgba($gold, 0.4);
+    padding: 0.5rem 2rem;
+    border-radius: 100px;
+    margin-bottom: 2.5rem;
+  }
+
+  &__cta {
+    display: inline-block;
+    background: linear-gradient(135deg, $gold, $gold-light);
+    color: $navy;
+    font-family: $ff-sans;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1rem 2.8rem;
+    border-radius: 100px;
+    box-shadow: 0 8px 40px rgba($gold, 0.4);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 50px rgba($gold, 0.55);
+    }
+  }
+
+  &__scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+
+    span {
+      display: block;
+      width: 24px;
+      height: 40px;
+      border: 2px solid rgba($gold, 0.5);
+      border-radius: 12px;
+      position: relative;
+
+      &::before {
+        content: "";
+        display: block;
+        width: 4px;
+        height: 8px;
+        background: $gold;
+        border-radius: 2px;
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        animation: scrollDot 1.6s ease-in-out infinite;
+      }
+    }
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1deg);
+  }
+}
+
+@keyframes scrollDot {
+  0%,
+  100% {
+    opacity: 1;
+    top: 6px;
+  }
+  50% {
+    opacity: 0;
+    top: 20px;
+  }
+}
+
+// Particles
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: $gold;
+  opacity: 0;
+  animation: sparkle var(--dur) ease-in-out var(--delay) infinite;
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  50% {
+    opacity: 0.6;
+    transform: translateY(-30px) scale(1.2);
+  }
+}
